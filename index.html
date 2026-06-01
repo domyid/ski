@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ujian Seru SKI 🌟 | Sejarah Kebudayaan Islam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body data-theme="cinnamoroll">
+
+  <!-- background decorations -->
+  <div class="bg-decor" id="bgDecor" aria-hidden="true"></div>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="app" id="app">
+
+    <!-- ====================== START SCREEN ====================== -->
+    <section class="screen screen--start is-active" id="screenStart">
+      <div class="card card--start">
+        <div class="mascot mascot--big" id="startMascot">🐶</div>
+        <h1 class="title">Ujian Seru <span>SKI</span></h1>
+        <p class="subtitle">Sejarah Kebudayaan Islam ✨</p>
+
+        <!-- STEP 1: name -->
+        <div class="field">
+          <label for="nameInput" class="field__label">Siapa namamu, jagoan? 💛</label>
+          <input type="text" id="nameInput" class="field__input" placeholder="Tulis namamu di sini..." maxlength="20" autocomplete="off" />
+          <p class="field__hint" id="nameHint"></p>
+        </div>
+
+        <!-- STEP 2: choose theme -->
+        <div class="field">
+          <span class="field__label">Pilih karakter kesukaanmu 🎀</span>
+          <div class="theme-grid" id="themeGrid">
+            <button class="theme-pick" data-theme="cinnamoroll" type="button">
+              <span class="theme-pick__emoji">🐶☁️</span>
+              <span class="theme-pick__name">Cinnamoroll</span>
+            </button>
+            <button class="theme-pick" data-theme="pochacco" type="button">
+              <span class="theme-pick__emoji">🐶⚽</span>
+              <span class="theme-pick__name">Pochacco</span>
+            </button>
+            <button class="theme-pick" data-theme="kuromi" type="button">
+              <span class="theme-pick__emoji">😈💜</span>
+              <span class="theme-pick__name">Kuromi</span>
+            </button>
+            <button class="theme-pick" data-theme="keroppi" type="button">
+              <span class="theme-pick__emoji">🐸💚</span>
+              <span class="theme-pick__name">Keroppi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: choose grade -->
+        <div class="field">
+          <span class="field__label">Kamu mau ujian kelas berapa? 📚</span>
+          <div class="grade-grid" id="gradeGrid">
+            <button class="grade-pick" data-grade="2" type="button">
+              <span class="grade-pick__num">Kelas 2</span>
+              <span class="grade-pick__desc">Sahabat Nabi, Adzan, Kelahiran Nabi</span>
+            </button>
+            <button class="grade-pick" data-grade="3" type="button">
+              <span class="grade-pick__num">Kelas 3</span>
+              <span class="grade-pick__desc">Masa Arab, Kelahiran & Kenabian Rasul</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn--primary btn--big" id="startBtn" type="button">Mulai Ujian! 🚀</button>
+      </div>
+    </section>
+
+    <!-- ====================== QUIZ SCREEN ====================== -->
+    <section class="screen screen--quiz" id="screenQuiz">
+      <header class="quiz-bar">
+        <div class="quiz-bar__info">
+          <span class="mascot mascot--small" id="quizMascot">🐶</span>
+          <div>
+            <p class="quiz-bar__name" id="quizName">Hai!</p>
+            <p class="quiz-bar__meta" id="quizMeta">Kelas 2</p>
+          </div>
+        </div>
+        <div class="quiz-bar__score">
+          <span class="quiz-bar__star">⭐</span>
+          <span id="quizPoints">0</span> poin
+        </div>
+      </header>
+
+      <div class="progress">
+        <div class="progress__track"><div class="progress__fill" id="progressFill"></div></div>
+        <p class="progress__label"><span id="qIndex">1</span> dari <span id="qTotal">10</span></p>
+      </div>
+
+      <div class="card card--quiz">
+        <p class="qtag" id="qTag">Soal</p>
+        <h2 class="question" id="questionText">...</h2>
+        <div class="options" id="optionsBox"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="btn btn--primary btn--big" id="nextBtn" type="button" disabled>Lanjut ➡️</button>
+      </div>
+    </section>
+
+    <!-- ====================== RESULT SCREEN ====================== -->
+    <section class="screen screen--result" id="screenResult">
+      <div class="card card--result">
+        <div class="mascot mascot--big" id="resultMascot">🎉</div>
+        <h2 class="result__headline" id="resultHeadline">Hebat!</h2>
+        <p class="result__name" id="resultName"></p>
+
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring__inner">
+            <span class="score-ring__num" id="scoreNum">0</span>
+            <span class="score-ring__label">nilai</span>
+          </div>
+        </div>
+
+        <div class="result__stats">
+          <div class="stat">
+            <span class="stat__num" id="statCorrect">0</span>
+            <span class="stat__label">Benar ✅</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" id="statWrong">0</span>
+            <span class="stat__label">Salah ❌</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num" id="statPoints">0</span>
+            <span class="stat__label">Poin ⭐</span>
+          </div>
+        </div>
+
+        <div class="reward" id="rewardBox">
+          <h3 class="reward__title">🎁 Hadiah yang kamu dapat!</h3>
+          <p class="reward__main" id="rewardMain"></p>
+          <p class="reward__sub">Tukarkan poinmu ke Ayah/Bunda 💕</p>
+          <ul class="reward__list" id="rewardList"></ul>
+        </div>
+
+        <div class="result__actions">
+          <button class="btn btn--wa" id="shareBtn" type="button">Bagikan ke WhatsApp 💬</button>
+          <button class="btn btn--ghost" id="reviewBtn" type="button">Lihat Pembahasan 📖</button>
+          <button class="btn btn--ghost" id="retryBtn" type="button">Ujian Lagi 🔁</button>
+        </div>
+      </div>
+
+      <!-- review list -->
+      <div class="card card--review" id="reviewBox" hidden>
+        <h3 class="review__title">📖 Pembahasan</h3>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
